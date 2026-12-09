@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-085203-81B2-RosenzweigStanfillEvenResidues",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every even nonnegative integer $m$ and every real angle $0<\\alpha<\\pi$, show that the bracket in (1.13) of Theorem 1.5 vanishes. In the notation below, show $R_m(\\alpha)=0$.\n\n$$\nR_m(\\alpha)=\n\\sum_{\\ell=1}^{m+1}(-1)^\\ell\\ell!\\,p_{m+1-\\ell,S_2}(-m)A_\\ell(\\alpha)\n+\\frac12\\sum_{\\ell=0}^{m}(-1)^\\ell\\ell!\\,p_{m-\\ell,S_2}(-m)A_\\ell(\\alpha).\n$$",
+          "title": "Rosenzweig–Stanfill Open Problem 1.6(iv) on vanishing of even-index residues",
+          "value": "The identity removes the possible poles at negative even integers from the meromorphic continuation of the interior diagonal kernel $K_2(t,\\cos\\alpha,\\cos\\alpha)$, using Theorems 1.4 and 1.5. It also expresses a cancellation between two finite sums of Bell and Bernoulli coefficients."
+        },
+        "zh": {
+          "statement": "对每个非负偶整数 $m$ 和每个满足 $0<\\alpha<\\pi$ 的实数角 $\\alpha$，证明定理 1.5 的式 (1.13) 中的括号为零。以下记号下即证明 $R_m(\\alpha)=0$。\n\n$$\nR_m(\\alpha)=\n\\sum_{\\ell=1}^{m+1}(-1)^\\ell\\ell!\\,p_{m+1-\\ell,S_2}(-m)A_\\ell(\\alpha)\n+\\frac12\\sum_{\\ell=0}^{m}(-1)^\\ell\\ell!\\,p_{m-\\ell,S_2}(-m)A_\\ell(\\alpha).\n$$",
+          "title": "Rosenzweig–Stanfill 开放问题 1.6(iv) 的偶指标留数消失",
+          "value": "结合定理 1.4 和 1.5，这一恒等式排除了内部对角核 $K_2(t,\\cos\\alpha,\\cos\\alpha)$ 的亚纯延拓在负偶整数处的可能极点，也给出了两项由贝尔系数与伯努利系数构成的有限和之间的抵消关系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bart Rosenzweig",
+          "Jonathan Stanfill"
+        ],
+        "locator": "Open Problem 1.6(iv), printed p. 4, Theorem 1.5 and (1.13)–(1.14). See also Definition 1.1 and (1.5) on p. 2, (1.20)–(1.21) on p. 6, Lemma 2.11 and (2.49) on p. 13, and (2.61) on p. 15.",
+        "path": "README.md",
+        "prior_credit": "Rosenzweig and Stanfill posed the general even-index conjecture in Open Problem 1.6(iv) and proved the case m = 0 in (2.61). The Omega Institute’s TrureTuring project gives a complete affirmative Lean proof in D5.S3.ArithSums.LogLaplacianEvenResidueVanishing.result at 837f9c718ae0607cf45876459311ba4677717d22.",
+        "revision": "1dd35b01599cbe12c7639d066a1a921f21d15f0b",
+        "sha256": "c6010f423b93f6430e42f498baaf6144a7f3a80335888139ebe8656f2003810f"
+      },
+      "state": "preparing",
+      "target_digest": "0068f74e683b641b47531d43fa3c61dec91854aaaf7b2ebed0ed4aeeac07c03b"
+    }
+  }
 }
