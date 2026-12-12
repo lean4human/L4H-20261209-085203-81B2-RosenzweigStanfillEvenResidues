@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The index includes zero. The angle at pi divided by two lies within the strict interval and the endpoints are excluded.",
+      "clause": "index-angle-and-vanishing",
+      "conclusion": "The requested direction is affirmative equality to zero for the sum of the two terms at every allowed pair.",
+      "definitions": "The bracket is the sum of the two finite terms in the recorded residue expression.",
+      "dependencies": "The equality uses the residue bracket and its coefficient definitions. Analytic convergence has no role in this finite statement.",
+      "hypotheses": "The angle is strictly between zero and pi. The index is an even natural number.",
+      "nonvacuity": "Zero and two are admissible indices. The middle of the interval and one quarter of pi are admissible angles.",
+      "quantifiers": "Every natural index satisfying Even and every allowed real angle are quantified independently. The original quantifier order can be reversed.",
+      "scope_and_credit": "Rosenzweig and Stanfill ask this exact question in the fourth part on printed page four and establish its zero-index instance on printed page fifteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the first interval has the term at one and the second interval has the term at zero.",
+      "clause": "residue-bracket",
+      "conclusion": "The displayed bracket is the sum of the two normalized residue terms with their original weights.",
+      "definitions": "Both terms retain the alternating sign, factorial, polynomial at the negative index and the angular coefficient. One half multiplies the second term.",
+      "dependencies": "The finite bracket calls the Bernoulli residue polynomial and the angular coefficient array.",
+      "hypotheses": "The bounds make the natural degree subtractions exact. The evaluation at the negative index uses complex negation.",
+      "nonvacuity": "Both intervals contain at least one term for every natural index, including zero.",
+      "quantifiers": "At each index and angle, the first interval runs from one through the index plus one and the second from zero through the index.",
+      "scope_and_credit": "Theorem One Point Five on printed page four supplies the bracket. The fourth part asks about its sum, and the second and third parts concern the individual summands.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the constant Bell term is retained. The totalized sequence value at zero is unused.",
+      "clause": "bernoulli-and-polynomial",
+      "conclusion": "The finite polynomial in the frozen target retains the alternating sign, reciprocal factorial, Bell value and power of the argument.",
+      "definitions": "The sequence is negative Bernoulli number divided by the positive index. The first Bernoulli number is negative one half.",
+      "dependencies": "The definition uses the ordinary partial Bell polynomial and the Mathlib Bernoulli convention recorded by the fixed upstream declaration.",
+      "hypotheses": "Bell positions are positive, so the sequence division uses a nonzero index. Values and polynomial arguments are complex.",
+      "nonvacuity": "There is a constant term at degree zero and a nonempty finite summation range at every positive degree.",
+      "quantifiers": "The polynomial is defined at every natural degree, with the sum over indices from zero through that degree.",
+      "scope_and_credit": "The cited Definition One dot One gives the polynomial and Theorem One dot Five specifies the second Bernoulli sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero degree and count give the all-zero profile. At positive degree no profile has zero total count.",
+      "clause": "ordinary-bell-profiles",
+      "conclusion": "The two filters on the finite functions and the weights yield the stated partial ordinary Bell polynomial.",
+      "definitions": "A finite function encodes the profile. Incrementing its position by one gives the source index and yields the multinomial coefficient times the product of powers.",
+      "dependencies": "The expression uses finite sums and products, natural factorials, and their casts to the complex numbers.",
+      "hypotheses": "The count is at most the degree. Each coordinate is at most the count by the unweighted sum and nonnegativity.",
+      "nonvacuity": "When positive count equals degree, all contributing entries may be placed at the first position. The constant case also has a profile.",
+      "quantifiers": "For each degree and count used by the polynomial, all nonnegative profiles satisfying both count equations are included.",
+      "scope_and_credit": "The multinomial weight and the two profile constraints occur in Equations One Point Twenty and One Point Twenty-One on printed page six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero upper bound retains the single term at zero. A rising factorial of length zero is the empty product one.",
+      "clause": "angular-weights-and-convolution",
+      "conclusion": "The nested sums produce the angular coefficient used in each residue term with the same index assignments.",
+      "definitions": "The weight squares the rising factorial starting at one half and squares the factorial in the denominator. The convolution multiplies the two angular coefficient arrays.",
+      "dependencies": "The definitions use the two angular arrays, a finite convolution, and ordinary products in the complex numbers.",
+      "hypotheses": "Each subtracted natural index stays nonnegative. The first index of the finite difference array is at least its second.",
+      "nonvacuity": "Both sums have a term at index zero for every outer index used in the residue.",
+      "quantifiers": "Both sums are inclusive, each with upper bound the floor of half its relevant first index.",
+      "scope_and_credit": "The cited residue formula supplies the squared weight, and Equation One dot Fourteen supplies the convolution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero second index uses the delta branch. A first index below the positive second index is unused.",
+      "clause": "finite-difference-array",
+      "conclusion": "The nested sums give the specified finite difference, with complex coercion before taking the signed inner difference.",
+      "definitions": "The factorial, binomial factors, alternating signs, powers of four and sine, and signed difference raised to an even power are all present.",
+      "dependencies": "The array uses the real sine followed by complex arithmetic with natural factorial and binomial operations.",
+      "hypotheses": "Every positive call has its first index at least its second. The sine denominator is nonzero on the angle interval.",
+      "nonvacuity": "When both indices agree and are positive there is one outer term and a nonempty inner sum. The zero branch also occurs.",
+      "quantifiers": "For a positive second index the outer interval is inclusive and the inner interval runs from zero through twice the outer index.",
+      "scope_and_credit": "Equation One Point Fourteen on printed page four defines the delta branch and the finite difference feeding the angular convolution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first positive index the recursive sum is empty. At the middle angle the separate Bernoulli formula is used.",
+      "clause": "recursive-angular-coefficients",
+      "conclusion": "The initial, central, and noncentral values preserve the normalization, both minus signs and the Bernoulli and factorial indices.",
+      "definitions": "The noncentral recurrence uses the parity exponent, the negative integer polylogarithm and the smaller coefficients. The central branch uses the given Bernoulli value.",
+      "dependencies": "The recurrence uses the complex Euler derivative for the polylogarithm and the real sine and cosine for the angle factors.",
+      "hypotheses": "Off center the sine of twice the angle is nonzero. All recursive calls use strictly smaller natural indices.",
+      "nonvacuity": "Both the middle angle and angles such as one quarter of pi lie strictly in the angle interval.",
+      "quantifiers": "The initial coefficient is defined for every allowed angle, and each positive index has a central and a noncentral branch.",
+      "scope_and_credit": "Equation One Point Fourteen prints a second angle token after the polylogarithm argument. Lemma Two Point Eleven and the derivation on printed page fourteen specify the single-argument reading used in both the manuscript and Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At iteration zero the rational base is recovered. The center branch makes no polylogarithm call.",
+      "clause": "negative-integer-polylogarithm",
+      "conclusion": "The iteration gives the prescribed negative-integer polylogarithm at every argument actually used in the recurrence.",
+      "definitions": "One application differentiates the current complex function and multiplies by its argument. The base is the argument divided by one minus itself.",
+      "dependencies": "Mathlib gives the complex derivative. The arguments used avoid the pole of the rational base.",
+      "hypotheses": "The complex exponential of twice the real angle times the imaginary unit differs from one in the open interval.",
+      "nonvacuity": "Any noncentral interior angle and any positive recurrence index exercise this iterated complex derivative.",
+      "quantifiers": "The differential operator is iterated a natural number of times at the complex argument called by the recurrence.",
+      "scope_and_credit": "Equation Two Point Forty-Nine on printed page thirteen gives the rational base, the iterated Euler derivative and the excluded argument directly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the exponential is one. At the middle angle the identical prefactor remains nonzero.",
+      "clause": "nonzero-prefactor",
+      "conclusion": "Multiplication by the prefactor preserves and reflects the zero equality that the Lean bracket expresses.",
+      "definitions": "The prefactor is twice the real exponential of the Euler–Mascheroni constant times the index, divided by pi.",
+      "dependencies": "The equivalence uses positivity of the real exponential and cancellation of a nonzero scalar in the complex field.",
+      "hypotheses": "The exponential is positive, and the number two and pi are positive. The factor stays nonzero in the complex numbers.",
+      "nonvacuity": "At the allowed zero index and middle angle the factor is the nonzero real number two divided by pi.",
+      "quantifiers": "For every admitted index the prefactor depends only on that index, independently of the real angle.",
+      "scope_and_credit": "Theorem One Point Five gives the nonzero prefactor. The fourth part asks for the full even-index equality, and the later fixed Lean result establishes it.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "444039c6858d4bb89d5b66088d39c8619bf278a29ca05866b2fd4e62d9b43b06",
+  "repository": "lean4human/L4H-20261209-085203-81B2-RosenzweigStanfillEvenResidues",
+  "reviewer_operation": "site-review-9hsf6tfY4qkFHIBLVHPtDSaytplxM_7tehyYoiunnRg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The primary preprint on printed page four states the complete even-index cancellation question. The audit accounts for its universal index and angle ranges, both summands, all coefficient definitions used by the sums, and the nonzero factor multiplying them. Definition One Point One and the Bell formulas specify the polynomial. Lemma Two Point Eleven and its derivation fix the single argument of the polylogarithm and the central-angle branch. The paper itself computes the zero-index case on printed page fifteen. Each manuscript excerpt and Lean fragment is anchored to the frozen source revision.",
+  "source_digest": "c6010f423b93f6430e42f498baaf6144a7f3a80335888139ebe8656f2003810f",
+  "target_id": "proposition"
+}

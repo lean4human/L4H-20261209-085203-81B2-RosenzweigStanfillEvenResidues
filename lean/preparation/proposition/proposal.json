@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every even nonnegative integer $m$ and every real angle $0<\\alpha<\\pi$, show that the bracket in (1.13) of Theorem 1.5 vanishes. In the notation below, show $R_m(\\alpha)=0$.",
+      "id": "index-angle-and-vanishing",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m : ℕ, Even m → ∀ α : ℝ, 0 < α → α < Real.pi →\n    RosenzweigStanfill.paperBracket m α = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nR_m(\\alpha)=\n\\sum_{\\ell=1}^{m+1}(-1)^\\ell\\ell!\\,p_{m+1-\\ell,S_2}(-m)A_\\ell(\\alpha)\n+\\frac12\\sum_{\\ell=0}^{m}(-1)^\\ell\\ell!\\,p_{m-\\ell,S_2}(-m)A_\\ell(\\alpha).\n$$",
+      "id": "residue-bracket",
+      "lean_fragment": "/-- The two sums inside the bracket in (1.13). -/\nnoncomputable def RosenzweigStanfill.paperBracket (m : ℕ) (α : ℝ) : ℂ :=\n  (∑ ell ∈ Icc 1 (m + 1),\n    (-1 : ℂ)^ell * (ell ! : ℂ) * RosenzweigStanfill.p (m + 1 - ell) (-m) *\n      RosenzweigStanfill.A α ell) +\n  (1 / 2 : ℂ) * ∑ ell ∈ range (m + 1),\n    (-1 : ℂ)^ell * (ell ! : ℂ) * RosenzweigStanfill.p (m - ell) (-m) *\n      RosenzweigStanfill.A α ell",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $B_k$ be the Bernoulli numbers with $B_1=-1/2$, and set $s_k=-B_k/k$ for $k\\ge 1$. Use the polynomial of Definition 1.1 and the partial ordinary Bell polynomial of (1.20)–(1.21). The indices $j_r$ in the Bell sum are nonnegative integers.\n\n$$\np_{n,S_2}(t)=\\sum_{k=0}^n\\frac{(-1)^k}{k!}\\widehat B_{n,k}(s_1,\\ldots,s_{n-k+1})t^k.\n$$",
+      "id": "bernoulli-and-polynomial",
+      "lean_fragment": "noncomputable def RosenzweigStanfill.s2 (n : ℕ) : ℂ :=\n  if n = 0 then 0 else -(bernoulli n : ℂ) / n\n\n/-- The polynomial in (1.5) for the Bernoulli sequence in Theorem 1.5. -/\nnoncomputable def RosenzweigStanfill.p (j : ℕ) (t : ℂ) : ℂ :=\n  ∑ k ∈ range (j + 1),\n    (-1 : ℂ)^k / (k ! : ℂ) * RosenzweigStanfill.bell j k RosenzweigStanfill.s2 * t^k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\widehat B_{n,k}(z_1,\\ldots,z_{n-k+1})=\n\\sum_{\\substack{j_1+\\cdots+j_{n-k+1}=k\\\\j_1+2j_2+\\cdots+(n-k+1)j_{n-k+1}=n}}\n\\frac{k!}{j_1!\\cdots j_{n-k+1}!}\\prod_{r=1}^{n-k+1}z_r^{j_r}.\n$$",
+      "id": "ordinary-bell-profiles",
+      "lean_fragment": "/-- The profiles of the partial ordinary Bell polynomial in (1.20)–(1.21). -/\nnoncomputable def RosenzweigStanfill.bellProfiles (n k : ℕ) :\n    Finset (Fin (n - k + 1) → Fin (k + 1)) :=\n  Finset.univ.filter fun j =>\n    (∑ i, (j i : ℕ)) = k ∧ (∑ i, (i.val + 1) * (j i : ℕ)) = n\n\nnoncomputable def RosenzweigStanfill.bell (n k : ℕ) (s : ℕ → ℂ) : ℂ :=\n  ∑ j ∈ RosenzweigStanfill.bellProfiles n k,\n    ((k.factorial : ℂ) / ∏ i, ((j i).val.factorial : ℂ)) *\n      ∏ i, s (i.val + 1) ^ (j i).val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the following arrays from (1.13)–(1.14), with the rising factorial $(a)_k=\\prod_{q=0}^{k-1}(a+q)$.\n\n$$\nA_\\ell(\\alpha)=\\sum_{k=0}^{\\lfloor\\ell/2\\rfloor}\\frac{(1/2)_k^2}{(k!)^2}b_{\\ell-2k,k}(\\alpha),\n\\qquad\nb_{i,k}(\\alpha)=\\sum_{h=0}^{\\lfloor i/2\\rfloor}d_{k+h,k}(\\alpha)c_{i-2h}(\\alpha).\n$$",
+      "id": "angular-weights-and-convolution",
+      "lean_fragment": "noncomputable def RosenzweigStanfill.b (α : ℝ) (i k : ℕ) : ℂ :=\n  ∑ j ∈ range (i / 2 + 1),\n    RosenzweigStanfill.d α (k + j) k * RosenzweigStanfill.c α (i - 2 * j)\n\nnoncomputable def RosenzweigStanfill.w (k : ℕ) : ℂ :=\n  (∏ q ∈ range k, ((1 / 2 : ℂ) + q))^2 / (k ! : ℂ)^2\n\nnoncomputable def RosenzweigStanfill.A (α : ℝ) (ell : ℕ) : ℂ :=\n  ∑ k ∈ range (ell / 2 + 1),\n    RosenzweigStanfill.w k * RosenzweigStanfill.b α (ell - 2 * k) k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $d_{j,0}(\\alpha)=\\delta_{j,0}$. For $j\\ge k\\ge 1$, use the finite difference formula below.\n\n$$\nd_{j,k}(\\alpha)=\\frac{1}{(2j)!}\\sum_{h=k}^{j}\\binom{h-1}{k-1}\\frac{(-1)^{h-k}}{4^h\\sin^{2h}(\\alpha)}\n\\sum_{v=0}^{2h}(-1)^v\\binom{2h}{v}(h-v)^{2j}.\n$$",
+      "id": "finite-difference-array",
+      "lean_fragment": "noncomputable def RosenzweigStanfill.d (α : ℝ) (j k : ℕ) : ℂ :=\n  if k = 0 then\n    if j = 0 then 1 else 0\n  else if k ≤ j then\n    (1 / ((2 * j)! : ℂ)) * ∑ ell ∈ Icc k j,\n      (Nat.choose (ell - 1) (k - 1) : ℂ) * (-1 : ℂ)^(ell - k) /\n        (4 : ℂ)^ell / (Real.sin α : ℂ)^(2 * ell) *\n        ∑ v ∈ range (2 * ell + 1), (-1 : ℂ)^v * (Nat.choose (2 * ell) v : ℂ) *\n          ((ell : ℂ) - v)^(2 * j)\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $c_0(\\alpha)=1/(2\\sin\\alpha)$. For $j\\ge 1$, use the recursion in (1.14) as stated in Lemma 2.11.\n\n$$\nc_j(\\alpha)=\n\\begin{cases}\n\\displaystyle\\sin(\\alpha)\\left(-\\frac{[\\mathrm{i}\\cot(2\\alpha)]^{(1+(-1)^j)/2}}{j!}\\operatorname{Li}_{-j}(e^{2\\mathrm{i}\\alpha})\n-\\sum_{n=1}^{j-1}c_n(\\alpha)c_{j-n}(\\alpha)\\right), & \\alpha\\ne\\pi/2,\\\\[6pt]\n\\displaystyle\\frac{(2^{j+1}-1)B_{j+1}}{(j+1)!}, & \\alpha=\\pi/2 .\n\\end{cases}\n$$",
+      "id": "recursive-angular-coefficients",
+      "lean_fragment": "/-- The primary recurrence in (1.14), as given in Lemma 2.11. -/\nnoncomputable def RosenzweigStanfill.c (α : ℝ) : ℕ → ℂ\n  | 0 => 1 / (2 * (Real.sin α : ℂ))\n  | j + 1 =>\n      if α = Real.pi / 2 then\n        ((2 : ℂ)^(j + 2) - 1) * (bernoulli (j + 2) : ℂ) / ((j + 2)! : ℂ)\n      else\n        (Real.sin α : ℂ) *\n          (-(Complex.I * (Real.cos (2 * α) / Real.sin (2 * α) : ℂ))^\n              (if Even (j + 1) then 1 else 0) / ((j + 1)! : ℂ) *\n              RosenzweigStanfill.negativePolylog (j + 1) (Complex.exp (2 * α * Complex.I)) -\n            ∑ q : Fin j,\n              RosenzweigStanfill.c α (q.val + 1) * RosenzweigStanfill.c α (j - q.val))\n  termination_by n => n\n  decreasing_by all_goals omega",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The negative-integer polylogarithm here is $\\operatorname{Li}_{-j}(z)=(z\\,d/dz)^j[z/(1-z)]$ for $z\\ne1$, as in (2.49). The outside factor $2e^{\\gamma_E m}/\\pi$ in (1.13) is nonzero, so vanishing of (1.13) is equivalent to $R_m(\\alpha)=0$.",
+      "id": "negative-integer-polylogarithm",
+      "lean_fragment": "/-- The negative-integer polylogarithm in (2.49). -/\nnoncomputable def RosenzweigStanfill.negativePolylog (j : ℕ) (z : ℂ) : ℂ :=\n  ((fun (f : ℂ → ℂ) (w : ℂ) => w * deriv f w)^[j]) (fun w => w / (1 - w)) z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The negative-integer polylogarithm here is $\\operatorname{Li}_{-j}(z)=(z\\,d/dz)^j[z/(1-z)]$ for $z\\ne1$, as in (2.49). The outside factor $2e^{\\gamma_E m}/\\pi$ in (1.13) is nonzero, so vanishing of (1.13) is equivalent to $R_m(\\alpha)=0$.",
+      "id": "nonzero-prefactor",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m : ℕ, Even m → ∀ α : ℝ, 0 < α → α < Real.pi →\n    RosenzweigStanfill.paperBracket m α = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1dd35b01599cbe12c7639d066a1a921f21d15f0b",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement expresses cancellation of the two residue summands for every nonnegative even index and every real angle strictly between zero and pi. It includes the zero index and the central angle.",
+      "credit": "Bart Rosenzweig and Jonathan Stanfill posed the conjecture in the fourth part of Open Problem One Point Six and proved its zero-index case. The Omega Institute’s Trureturing project provides the cited complete affirmative Lean proof.",
+      "motivation": "The residue formula identifies possible simple poles in the meromorphic continuation of the interior diagonal kernel. Vanishing at even indices removes the corresponding possible poles at negative even integers.",
+      "statement": "For every even nonnegative integer $m$ and every real angle $0<\\alpha<\\pi$, show that the bracket in (1.13) of Theorem 1.5 vanishes. In the notation below, show $R_m(\\alpha)=0$.\n\n$$\nR_m(\\alpha)=\n\\sum_{\\ell=1}^{m+1}(-1)^\\ell\\ell!\\,p_{m+1-\\ell,S_2}(-m)A_\\ell(\\alpha)\n+\\frac12\\sum_{\\ell=0}^{m}(-1)^\\ell\\ell!\\,p_{m-\\ell,S_2}(-m)A_\\ell(\\alpha).\n$$",
+      "title": "Rosenzweig–Stanfill Open Problem 1.6(iv) on vanishing of even-index residues"
+    },
+    "zh": {
+      "contribution": "形式命题陈述两项留数和在每个非负偶整数指标和每个严格介于零与圆周率之间的实角处抵消，涵盖零指标和区间中点。",
+      "credit": "巴特·罗森茨韦格和乔纳森·斯坦菲尔在开放问题一点六的第四项提出全称命题，并证明了零指标情形。本题所引用的完整肯定 Lean 证明来自欧米伽研究院的 Trureturing 项目。",
+      "motivation": "留数公式给出内部对角核亚纯延拓的可能单极点。偶指标留数消失，所对应的负偶整数处的可能极点可去。",
+      "statement": "对每个非负偶整数 $m$ 和每个满足 $0<\\alpha<\\pi$ 的实数角 $\\alpha$，证明定理 1.5 的式 (1.13) 中的括号为零。以下记号下即证明 $R_m(\\alpha)=0$。\n\n$$\nR_m(\\alpha)=\n\\sum_{\\ell=1}^{m+1}(-1)^\\ell\\ell!\\,p_{m+1-\\ell,S_2}(-m)A_\\ell(\\alpha)\n+\\frac12\\sum_{\\ell=0}^{m}(-1)^\\ell\\ell!\\,p_{m-\\ell,S_2}(-m)A_\\ell(\\alpha).\n$$",
+      "title": "Rosenzweig–Stanfill 开放问题 1.6(iv) 的偶指标留数消失"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-085203-81B2-RosenzweigStanfillEvenResidues",
+  "review_scope": {
+    "boundary_cases": "The strict bounds exclude both endpoints. The central angle has a separate Bernoulli formula. Zero is an allowed even index.",
+    "correspondence": {
+      "conclusion": "The two residue terms sum to zero. The factor outside the bracket is nonzero, which makes the bracket cancellation equivalent to vanishing in the cited residue formula.",
+      "correspondence": "The frozen target and both languages retain both summation ranges, the Bell profile restrictions, the parity exponent and both angle branches. The single complex argument of the polylogarithm follows Lemma Two Point Eleven and its derivation.",
+      "definitions": "The two finite residue sums use the Bernoulli residue polynomial, the ordinary Bell polynomial, the rising factorial weight and both angular arrays.",
+      "hypotheses": "The index is an even natural number and the real angle belongs to the open interval from zero to pi.",
+      "reviewer": "site-review-9hsf6tfY4qkFHIBLVHPtDSaytplxM_7tehyYoiunnRg",
+      "scope": "The target formalizes the complete fourth part of Open Problem One Point Six. The endpoint nonvanishing and the questions about the individual residue summands have their own statements.",
+      "source_statement": "On printed page four of their June 2026 preprint, Rosenzweig and Stanfill ask in the fourth part of Open Problem One Point Six whether the interior diagonal residue formula vanishes for every nonnegative even index and every real angle strictly between zero and pi."
+    },
+    "dependencies": "The frozen definitions use Mathlib for finite sums, factorials, Bernoulli numbers, trigonometry and differentiation. The candidate proof uses the fixed Trureturing result.",
+    "domains": "Sum and product indices are natural numbers, the angle is real, and coefficient arithmetic and the bracket equality are complex.",
+    "nonvacuity": "Zero and two are admissible indices. The angle halfway across the interval and the angle one quarter of the way across witness both branches of the recursive coefficient.",
+    "preparer": "site-publication-1dd35b01599cbe12c7639d066a1a921f21d15f0b",
+    "reviewer": "site-review-9hsf6tfY4qkFHIBLVHPtDSaytplxM_7tehyYoiunnRg",
+    "source_sha256": "c6010f423b93f6430e42f498baaf6144a7f3a80335888139ebe8656f2003810f",
+    "target_digest": "0068f74e683b641b47531d43fa3c61dec91854aaaf7b2ebed0ed4aeeac07c03b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bart Rosenzweig",
+      "Jonathan Stanfill"
+    ],
+    "locator": "Open Problem 1.6(iv), printed p. 4, Theorem 1.5 and (1.13)–(1.14). See also Definition 1.1 and (1.5) on p. 2, (1.20)–(1.21) on p. 6, Lemma 2.11 and (2.49) on p. 13, and (2.61) on p. 15.",
+    "path": "README.md",
+    "prior_credit": "Rosenzweig and Stanfill posed the general even-index conjecture in Open Problem 1.6(iv) and proved the case m = 0 in (2.61). The Omega Institute’s TrureTuring project gives a complete affirmative Lean proof in D5.S3.ArithSums.LogLaplacianEvenResidueVanishing.result at 837f9c718ae0607cf45876459311ba4677717d22.",
+    "revision": "1dd35b01599cbe12c7639d066a1a921f21d15f0b",
+    "sha256": "c6010f423b93f6430e42f498baaf6144a7f3a80335888139ebe8656f2003810f"
+  },
+  "source_digest": "c6010f423b93f6430e42f498baaf6144a7f3a80335888139ebe8656f2003810f",
+  "sources": {
+    "README.md": {
+      "sha256": "c6010f423b93f6430e42f498baaf6144a7f3a80335888139ebe8656f2003810f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Calculus.Deriv.Basic\nimport Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic\nimport Mathlib.NumberTheory.Bernoulli\n\nopen scoped BigOperators\nopen Finset Nat\n\n/-- The profiles of the partial ordinary Bell polynomial in (1.20)–(1.21). -/\nnoncomputable def RosenzweigStanfill.bellProfiles (n k : ℕ) :\n    Finset (Fin (n - k + 1) → Fin (k + 1)) :=\n  Finset.univ.filter fun j =>\n    (∑ i, (j i : ℕ)) = k ∧ (∑ i, (i.val + 1) * (j i : ℕ)) = n\n\nnoncomputable def RosenzweigStanfill.bell (n k : ℕ) (s : ℕ → ℂ) : ℂ :=\n  ∑ j ∈ RosenzweigStanfill.bellProfiles n k,\n    ((k.factorial : ℂ) / ∏ i, ((j i).val.factorial : ℂ)) *\n      ∏ i, s (i.val + 1) ^ (j i).val\n\n/-- The negative-integer polylogarithm in (2.49). -/\nnoncomputable def RosenzweigStanfill.negativePolylog (j : ℕ) (z : ℂ) : ℂ :=\n  ((fun (f : ℂ → ℂ) (w : ℂ) => w * deriv f w)^[j]) (fun w => w / (1 - w)) z\n\nnoncomputable def RosenzweigStanfill.s2 (n : ℕ) : ℂ :=\n  if n = 0 then 0 else -(bernoulli n : ℂ) / n\n\n/-- The polynomial in (1.5) for the Bernoulli sequence in Theorem 1.5. -/\nnoncomputable def RosenzweigStanfill.p (j : ℕ) (t : ℂ) : ℂ :=\n  ∑ k ∈ range (j + 1),\n    (-1 : ℂ)^k / (k ! : ℂ) * RosenzweigStanfill.bell j k RosenzweigStanfill.s2 * t^k\n\n/-- The primary recurrence in (1.14), as given in Lemma 2.11. -/\nnoncomputable def RosenzweigStanfill.c (α : ℝ) : ℕ → ℂ\n  | 0 => 1 / (2 * (Real.sin α : ℂ))\n  | j + 1 =>\n      if α = Real.pi / 2 then\n        ((2 : ℂ)^(j + 2) - 1) * (bernoulli (j + 2) : ℂ) / ((j + 2)! : ℂ)\n      else\n        (Real.sin α : ℂ) *\n          (-(Complex.I * (Real.cos (2 * α) / Real.sin (2 * α) : ℂ))^\n              (if Even (j + 1) then 1 else 0) / ((j + 1)! : ℂ) *\n              RosenzweigStanfill.negativePolylog (j + 1) (Complex.exp (2 * α * Complex.I)) -\n            ∑ q : Fin j,\n              RosenzweigStanfill.c α (q.val + 1) * RosenzweigStanfill.c α (j - q.val))\n  termination_by n => n\n  decreasing_by all_goals omega\n\nnoncomputable def RosenzweigStanfill.d (α : ℝ) (j k : ℕ) : ℂ :=\n  if k = 0 then\n    if j = 0 then 1 else 0\n  else if k ≤ j then\n    (1 / ((2 * j)! : ℂ)) * ∑ ell ∈ Icc k j,\n      (Nat.choose (ell - 1) (k - 1) : ℂ) * (-1 : ℂ)^(ell - k) /\n        (4 : ℂ)^ell / (Real.sin α : ℂ)^(2 * ell) *\n        ∑ v ∈ range (2 * ell + 1), (-1 : ℂ)^v * (Nat.choose (2 * ell) v : ℂ) *\n          ((ell : ℂ) - v)^(2 * j)\n  else 0\n\nnoncomputable def RosenzweigStanfill.b (α : ℝ) (i k : ℕ) : ℂ :=\n  ∑ j ∈ range (i / 2 + 1),\n    RosenzweigStanfill.d α (k + j) k * RosenzweigStanfill.c α (i - 2 * j)\n\nnoncomputable def RosenzweigStanfill.w (k : ℕ) : ℂ :=\n  (∏ q ∈ range k, ((1 / 2 : ℂ) + q))^2 / (k ! : ℂ)^2\n\nnoncomputable def RosenzweigStanfill.A (α : ℝ) (ell : ℕ) : ℂ :=\n  ∑ k ∈ range (ell / 2 + 1),\n    RosenzweigStanfill.w k * RosenzweigStanfill.b α (ell - 2 * k) k\n\n/-- The two sums inside the bracket in (1.13). -/\nnoncomputable def RosenzweigStanfill.paperBracket (m : ℕ) (α : ℝ) : ℂ :=\n  (∑ ell ∈ Icc 1 (m + 1),\n    (-1 : ℂ)^ell * (ell ! : ℂ) * RosenzweigStanfill.p (m + 1 - ell) (-m) *\n      RosenzweigStanfill.A α ell) +\n  (1 / 2 : ℂ) * ∑ ell ∈ range (m + 1),\n    (-1 : ℂ)^ell * (ell ! : ℂ) * RosenzweigStanfill.p (m - ell) (-m) *\n      RosenzweigStanfill.A α ell\n\n/-- Rosenzweig–Stanfill Open Problem 1.6(iv) in arXiv:2606.04225v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, Even m → ∀ α : ℝ, 0 < α → α < Real.pi →\n    RosenzweigStanfill.paperBracket m α = 0\n",
+    "state": "preparing",
+    "target_digest": "0068f74e683b641b47531d43fa3c61dec91854aaaf7b2ebed0ed4aeeac07c03b"
+  },
+  "target_id": "proposition"
+}
