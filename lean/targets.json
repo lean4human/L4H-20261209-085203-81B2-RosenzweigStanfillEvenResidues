@@ -24,6 +24,30 @@
           "value": "结合定理 1.4 和 1.5，这一恒等式排除了内部对角核 $K_2(t,\\cos\\alpha,\\cos\\alpha)$ 的亚纯延拓在负偶整数处的可能极点，也给出了两项由贝尔系数与伯努利系数构成的有限和之间的抵消关系。"
         }
       },
+      "review": {
+        "boundary_cases": "The strict bounds exclude both endpoints. The central angle has a separate Bernoulli formula. Zero is an allowed even index.",
+        "correspondence": {
+          "conclusion": "The two residue terms sum to zero. The factor outside the bracket is nonzero, which makes the bracket cancellation equivalent to vanishing in the cited residue formula.",
+          "correspondence": "The frozen target and both languages retain both summation ranges, the Bell profile restrictions, the parity exponent and both angle branches. The single complex argument of the polylogarithm follows Lemma Two Point Eleven and its derivation.",
+          "definitions": "The two finite residue sums use the Bernoulli residue polynomial, the ordinary Bell polynomial, the rising factorial weight and both angular arrays.",
+          "hypotheses": "The index is an even natural number and the real angle belongs to the open interval from zero to pi.",
+          "reviewer": "site-review-9hsf6tfY4qkFHIBLVHPtDSaytplxM_7tehyYoiunnRg",
+          "scope": "The target formalizes the complete fourth part of Open Problem One Point Six. The endpoint nonvanishing and the questions about the individual residue summands have their own statements.",
+          "source_statement": "On printed page four of their June 2026 preprint, Rosenzweig and Stanfill ask in the fourth part of Open Problem One Point Six whether the interior diagonal residue formula vanishes for every nonnegative even index and every real angle strictly between zero and pi."
+        },
+        "dependencies": "The frozen definitions use Mathlib for finite sums, factorials, Bernoulli numbers, trigonometry and differentiation. The candidate proof uses the fixed Trureturing result.",
+        "domains": "Sum and product indices are natural numbers, the angle is real, and coefficient arithmetic and the bracket equality are complex.",
+        "evidence": {
+          "audit_sha256": "13a4f082d1d0989cce363f701317915f1246f2bd466c5d0a6c958f35bad535de",
+          "owner_pull_request": 1,
+          "proposal_sha256": "444039c6858d4bb89d5b66088d39c8619bf278a29ca05866b2fd4e62d9b43b06"
+        },
+        "nonvacuity": "Zero and two are admissible indices. The angle halfway across the interval and the angle one quarter of the way across witness both branches of the recursive coefficient.",
+        "preparer": "site-publication-1dd35b01599cbe12c7639d066a1a921f21d15f0b",
+        "reviewer": "site-review-9hsf6tfY4qkFHIBLVHPtDSaytplxM_7tehyYoiunnRg",
+        "source_sha256": "c6010f423b93f6430e42f498baaf6144a7f3a80335888139ebe8656f2003810f",
+        "target_digest": "0068f74e683b641b47531d43fa3c61dec91854aaaf7b2ebed0ed4aeeac07c03b"
+      },
       "source": {
         "authors": [
           "Bart Rosenzweig",
@@ -35,7 +59,7 @@
         "revision": "1dd35b01599cbe12c7639d066a1a921f21d15f0b",
         "sha256": "c6010f423b93f6430e42f498baaf6144a7f3a80335888139ebe8656f2003810f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0068f74e683b641b47531d43fa3c61dec91854aaaf7b2ebed0ed4aeeac07c03b"
     }
   }
